@@ -16,7 +16,7 @@ class ClaimCheckReceiveBehavior(
     {
         var message = context.Message.Instance;
 
-        foreach (var property in conventions.GetClaimCheckProperties(message))
+        foreach (var property in conventions.GetClaimCheckProperties(context.Message.MessageType))
         {
             var propertyValue = property.Getter(message);
 
